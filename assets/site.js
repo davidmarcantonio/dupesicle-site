@@ -114,16 +114,25 @@
   function svg(body, box) {
     return '<svg class="art' + (box === "0 0 60 120" ? " tall" : "") + '" viewBox="' + (box || "0 0 120 90") + '" aria-hidden="true" focusable="false">' + body + "</svg>";
   }
+  // A dog sitting up and facing the camera, drawn around the middle of where it sits.
   function dog(x, y) {
-    return '<g transform="translate(' + x + " " + y + ')" fill="#8A5A2B">' +
-      '<rect x="0" y="0" width="30" height="14" rx="7"/><circle cx="31" cy="-3" r="8"/>' +
-      '<rect x="3" y="10" width="5" height="12" rx="2.5"/><rect x="22" y="10" width="5" height="12" rx="2.5"/>' +
-      '<path d="M26,-9 l4,-7 l4,8 z"/><rect x="-7" y="-3" width="10" height="4" rx="2" transform="rotate(-30 0 0)"/></g>';
+    return '<g transform="translate(' + x + " " + y + ')">' +
+      '<path d="M11,-7 q13,-3 11,-19" fill="none" stroke="#B9722E" stroke-width="5" stroke-linecap="round"/>' +
+      '<ellipse cx="0" cy="-12" rx="13" ry="14" fill="#B9722E"/>' +
+      '<ellipse cx="0" cy="-9" rx="6" ry="9" fill="#F4D9B0"/>' +
+      '<ellipse cx="-6" cy="0" rx="4.5" ry="3" fill="#8A5A2B"/><ellipse cx="6" cy="0" rx="4.5" ry="3" fill="#8A5A2B"/>' +
+      '<ellipse cx="-11" cy="-29" rx="4.5" ry="8" fill="#8A5A2B" transform="rotate(14 -11 -29)"/>' +
+      '<ellipse cx="11" cy="-29" rx="4.5" ry="8" fill="#8A5A2B" transform="rotate(-14 11 -29)"/>' +
+      '<circle cx="0" cy="-30" r="11" fill="#B9722E"/>' +
+      '<ellipse cx="0" cy="-26" rx="5.5" ry="4.5" fill="#F4D9B0"/>' +
+      '<ellipse cx="0" cy="-22.6" rx="1.7" ry="2.2" fill="#E5687A"/>' +
+      '<ellipse cx="0" cy="-28" rx="2.2" ry="1.6" fill="#2B1600"/>' +
+      '<circle cx="-4" cy="-33" r="1.4" fill="#2B1600"/><circle cx="4" cy="-33" r="1.4" fill="#2B1600"/></g>';
   }
   // Each picture takes the photo's place in its set, so the shots differ a little.
   var ART = {
     dogBeach: function (i) {
-      return svg('<rect width="120" height="90" fill="#BFE3F5"/><rect y="42" width="120" height="20" fill="#4F9DC4"/><rect y="58" width="120" height="32" fill="#F2D9A6"/>' + dog(34 + i * 9, 56));
+      return svg('<rect width="120" height="90" fill="#BFE3F5"/><rect y="42" width="120" height="20" fill="#4F9DC4"/><rect y="58" width="120" height="32" fill="#F2D9A6"/>' + dog(50 + i * 12, 73));
     },
     cake: function (i) {
       return svg('<rect width="120" height="90" fill="' + (i ? "#FFD9C2" : "#FBD3DC") + '"/><rect y="70" width="120" height="20" fill="' + (i ? "#F0B08E" : "#E9A9B8") + '"/><rect x="34" y="44" width="52" height="28" rx="5" fill="#FFF6EA"/><rect x="34" y="52" width="52" height="7" fill="#FF8A14"/><rect x="58" y="28" width="4" height="16" fill="#4F9DC4"/><circle cx="60" cy="24" r="4" fill="#FFD25E"/>');
@@ -134,7 +143,7 @@
         (i ? "" : '<circle cx="88" cy="72" r="5" fill="#E5482D"/><rect x="87" y="60" width="2" height="8" fill="#2B1600"/>'));
     },
     dogSofa: function (i) {
-      return svg('<rect width="120" height="90" fill="#F3E6D3"/><rect y="74" width="120" height="16" fill="#C9A77C"/><rect x="14" y="34" width="92" height="26" rx="8" fill="#7C9CB8"/><rect x="8" y="52" width="104" height="24" rx="8" fill="#93B1CB"/>' + dog(36 + i * 16, 40));
+      return svg('<rect width="120" height="90" fill="#F3E6D3"/><rect y="74" width="120" height="16" fill="#C9A77C"/><rect x="14" y="34" width="92" height="26" rx="8" fill="#7C9CB8"/><rect x="8" y="52" width="104" height="24" rx="8" fill="#93B1CB"/>' + dog(48 + i * 18, 62));
     },
     pass: function () {
       return svg('<rect width="60" height="120" fill="#FFFFFF"/><rect x="8" y="14" width="44" height="8" rx="4" fill="#FF8A14"/><rect x="8" y="34" width="30" height="5" rx="2.5" fill="#B9B9C2"/><rect x="8" y="46" width="44" height="5" rx="2.5" fill="#B9B9C2"/><rect x="8" y="58" width="22" height="5" rx="2.5" fill="#B9B9C2"/><rect x="8" y="78" width="44" height="26" fill="#2B1600"/>', "0 0 60 120");

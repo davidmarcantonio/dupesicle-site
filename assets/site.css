@@ -574,3 +574,91 @@ a.pill:hover { color: var(--peach); }
 @media (max-height: 480px) {
   .section { padding-left: max(var(--gutter), env(safe-area-inset-left)); padding-right: max(var(--gutter), env(safe-area-inset-right)); }
 }
+
+/* Phones. The first screen has to hold the name, the promise, the price and the start of the
+   demo, including on a 320-point-wide iPhone (iPhone SE, or Display Zoom set to Larger Text). */
+@media (max-width: 600px) {
+  body { font-size: 1.125rem; }
+
+  .nav { flex-wrap: nowrap; padding: 6px 0 2px; gap: 12px; }
+  .wordmark { font-size: 1.375rem; }
+  .nav-links { flex-wrap: nowrap; gap: 18px; font-size: 1rem; }
+  .nav-links a { padding: 12px 0; white-space: nowrap; }
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 0 12px;
+    padding-top: 6px;
+  }
+  .hero-copy { display: contents; }
+  .hero h1 {
+    grid-column: 1 / -1;
+    font-size: clamp(1.625rem, 8.3vw, 2.75rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    text-wrap: wrap;
+  }
+  .hero h1 span { white-space: nowrap; }
+  .hero-lede { grid-column: 1 / -1; margin-top: 12px; font-size: 1.0625rem; line-height: 1.4; }
+  .cta-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 16px 0 20px;
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+  .cta-row .pill { font-size: 1rem; padding: 9px 16px; cursor: default; white-space: nowrap; }
+  .cta-row span:last-child { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  /* The pop stands beside the price with its sticks running off the bottom of the hero. */
+  .hero-pop {
+    width: 84px;
+    min-width: 0;
+    max-width: none;
+    margin: 0 4px -34px 0;
+    filter: drop-shadow(0 8px 10px rgba(122, 46, 0, 0.35));
+  }
+
+  .section { padding-top: 28px; padding-bottom: 44px; }
+  .section.flush-bottom { padding-bottom: 0; }
+  .section.flush-top { padding-top: 0; }
+  .section h2 { font-size: 1.875rem; line-height: 1.1; }
+  .section-head { gap: 8px; margin-bottom: 18px; }
+  .section-head h2, .section-head p { flex-basis: 100%; }
+
+  .demo { border-radius: 20px; padding: 14px; }
+  .demo-head { margin-bottom: 12px; gap: 2px 16px; }
+  .demo-head h3 { font-size: 1.25rem; }
+  .demo-grid { gap: 12px; }
+  .photo-meta { margin-top: 8px; gap: 4px; }
+  .tag { font-size: 1rem; }
+  .photo-size { font-size: 0.9375rem; }
+  .demo-foot { margin-top: 16px; padding-top: 16px; }
+  .demo-summary { font-size: 1.125rem; }
+  .demo-foot .pill.small { width: 100%; font-size: 1.125rem; padding: 14px 20px; }
+
+  /* Steps: the number sits beside its text instead of above it. */
+  .steps { margin-top: 24px; gap: 24px; grid-template-columns: 1fr; }
+  .steps li { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); column-gap: 12px; }
+  .step-number { grid-row: 1 / span 2; font-size: 2.75rem; line-height: 0.95; }
+  .steps h3 { margin: 0 0 4px; font-size: 1.375rem; }
+
+  .split { gap: 20px; }
+  .plain-list { gap: 16px; font-size: 1.125rem; }
+  .price { gap: 12px; }
+  .price-figure { font-size: 4.5rem; }
+  .price-copy h2 { font-size: 1.75rem; margin-bottom: 10px; }
+  .footer { padding-top: 36px; padding-bottom: 36px; font-size: 1rem; }
+  .page-title { padding: 12px 0 32px; }
+  .prose h2 { font-size: 1.5rem; margin-top: 36px; }
+  .callout { font-size: 1.125rem; padding: 18px 20px; margin-bottom: 28px; }
+}
+/* 320-point-wide iPhones: keep the pill on one line beside the pop. */
+@media (max-width: 350px) {
+  .cta-row .pill { font-size: 0.9375rem; padding: 9px 13px; }
+  .hero-pop { width: 68px; margin-bottom: -28px; }
+  .section h2 { font-size: 1.75rem; }
+}
