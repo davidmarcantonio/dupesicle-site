@@ -102,22 +102,32 @@
     <div class="wrap">
       <div class="section-head">
         <h2>Go straight to the photos you care about</h2>
-        <p>A big library can turn up thousands of sets. Narrow them down here the same way you do in the app.</p>
+        <p>A big library can turn up thousands of sets. This is the app's own list. Narrow it down the way you would there.</p>
       </div>
-      <div class="demo" id="finder">
-        <div class="demo-head">
-          <h3>Look-alikes, 6 sets</h3>
-          <p>Sample results</p>
+      <p class="finder-hints" id="finder-hints" hidden>Tap a pill, or type in the search box. Try <button type="button" data-query="dog">dog</button>, <button type="button" data-query="beach">beach</button> or <button type="button" data-query="2024">2024</button>.</p>
+      <div class="app" id="finder">
+        <div class="app-bar">
+          <div class="app-top">
+            <h3 class="app-title">Look-alikes</h3>
+            <div class="app-search">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+              <input id="finder-query" type="search" aria-label="Search the sets" placeholder="Dog, beach, 2024, an album or keyword" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+            </div>
+          </div>
+          <div class="app-pills" id="finder-chips" role="group" aria-label="Kinds of sets"></div>
+          <p class="app-count" id="finder-status" role="status" aria-live="polite"></p>
         </div>
-        <div class="finder-search">
-          <label for="finder-query">Filter the sets</label>
-          <input id="finder-query" type="search" placeholder="Dog, beach, 2024, an album or keyword" autocomplete="off" spellcheck="false">
-          <p class="finder-hints" id="finder-hints" hidden>Try <button type="button" data-query="dog">dog</button>, <button type="button" data-query="beach">beach</button> or <button type="button" data-query="2024">2024</button>.</p>
+        <div class="app-body">
+          <p class="app-explain">Photos that look nearly the same. Check each set before accepting.</p>
+          <ul class="app-sets short" id="finder-list"></ul>
+          <button type="button" class="app-more" id="finder-more">Show all 6 sets</button>
+          <div class="app-empty" id="finder-empty" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+            <p class="app-empty-title" id="finder-empty-title"></p>
+            <p id="finder-empty-text"></p>
+          </div>
+          <noscript><p class="app-explain">The demo needs JavaScript. In the app, you tap a pill or type a word to narrow the sets.</p></noscript>
         </div>
-        <div class="chips" id="finder-chips" role="group" aria-label="Kinds of sets"></div>
-        <ul class="finder-list" id="finder-list"></ul>
-        <noscript><p class="demo-empty">The filter demo needs JavaScript. In the app, you tap a pill or type a word to narrow the sets.</p></noscript>
-        <p class="finder-status" id="finder-status" role="status" aria-live="polite"></p>
       </div>
 
       <div class="features">
