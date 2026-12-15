@@ -155,8 +155,10 @@
 
   var CLEAN_UP = "Marked as AI-edited (Apple Photos Generative Edit: Clean Up)";
   // Headline, keeper reason, photo titles, detail lines and badges are worded as the app words them.
+  // A set marked none is a tie of the facts: the app picks nothing and every photo starts as Keep.
+  var NO_PICK = "Nothing is picked. Nothing sets one photo apart, so the choice is yours.";
   var SETS = [
-    { art: "dogBeach", why: "Best focus, light and framing", tags: ["Same moment"], words: "dog animal beach sand sea outdoor 2024 summer",
+    { art: "dogBeach", none: true, tags: ["Same moment"], words: "dog animal beach sand sea outdoor 2024 summer",
       photos: [{ lines: ["4032 × 3024 · HEIC · 2.1 MB", "iPhone 15 Pro"] }, { lines: ["4032 × 3024 · HEIC · 2 MB", "iPhone 15 Pro"] }, { lines: ["4032 × 3024 · HEIC · 1.9 MB", "iPhone 15 Pro"] }] },
     { art: "cake", why: "Has your edits, and can still be reverted to the original", keep: 1, tags: ["Edited", "Same moment"], words: "birthday cake candle food family 2025 edited",
       photos: [{ title: "Original", lines: ["4032 × 3024 · HEIC · 2.4 MB", "iPhone 15 Pro"] }, { title: "Edited", lines: ["4032 × 3024 · HEIC · 2.6 MB", "iPhone 15 Pro", "Edited in Photos"] }] },
@@ -164,7 +166,7 @@
       photos: [{ title: "Original", lines: ["4032 × 3024 · HEIC · 3.1 MB", "iPhone 16 Pro"] }, { title: "Edited", lines: ["4032 × 3024 · HEIC · 2.8 MB", "iPhone 16 Pro", "Edited in Photos · " + CLEAN_UP] }] },
     { art: "dogSofa", why: "Highest resolution", tags: ["Different times"], words: "dog animal sofa couch furniture indoor 2023 2024",
       photos: [{ lines: ["4032 × 3024 · HEIC · 2.2 MB", "iPhone 15 Pro"] }, { lines: ["3024 × 2268 · JPEG · 1.4 MB", "iPhone 11"] }] },
-    { art: "pass", why: "No clear best, keeping the first", tags: ["Screenshots", "Different times"], words: "screenshot document text boarding pass travel 2024",
+    { art: "pass", none: true, tags: ["Screenshots", "Different times"], words: "screenshot document text boarding pass travel 2024",
       photos: [{ lines: ["1206 × 2622 · PNG · 0.6 MB", "Screenshot"] }, { lines: ["1206 × 2622 · PNG · 0.6 MB", "Screenshot"] }] },
     { art: "sunset", headline: "Cropped version", why: "Highest resolution", tags: ["Cropped", "Same moment"], words: "sunset sky sea water beach evening 2025 cropped",
       photos: [{ title: "Original", lines: ["4032 × 3024 · HEIC · 2.7 MB", "iPhone 15 Pro"] }, { title: "Cropped copy", lines: ["2150 × 2150 · JPEG · 0.9 MB", "No camera info"] }] }
@@ -194,7 +196,7 @@
   }
 
   function tile(set, photo, i, total) {
-    var keep = i === (set.keep || 0);
+    var keep = set.none || i === (set.keep || 0);
     var spoken = "Photo " + (i + 1) + " of " + total + (photo.title ? ", " + photo.title : "");
     return '<div class="app-tile">' +
       '<button type="button" class="app-photo" aria-pressed="' + keep + '" aria-label="' + spoken + '">' +
@@ -241,7 +243,7 @@
   list.innerHTML = SETS.map(function (set) {
     return '<li class="app-set"><div class="app-set-head">' +
       '<p class="app-set-title">' + (set.headline || set.photos.length + " photos") + "</p>" +
-      '<p class="app-set-why">Suggested keeper: ' + set.why + "</p></div>" +
+      '<p class="app-set-why">' + (set.none ? NO_PICK : "Suggested keeper: " + set.why + ".") + "</p></div>" +
       '<div class="app-tiles">' + set.photos.map(function (photo, i) { return tile(set, photo, i, set.photos.length); }).join("") + "</div></li>";
   }).join("");
   Array.prototype.forEach.call(list.querySelectorAll(".app-photo"), paint);
