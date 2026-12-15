@@ -120,7 +120,7 @@
       '<path d="M11,-7 q13,-3 11,-19" fill="none" stroke="#B9722E" stroke-width="5" stroke-linecap="round"/>' +
       '<ellipse cx="0" cy="-12" rx="13" ry="14" fill="#B9722E"/>' +
       '<ellipse cx="0" cy="-9" rx="6" ry="9" fill="#F4D9B0"/>' +
-      '<ellipse cx="-6" cy="0" rx="4.5" ry="3" fill="#F4D9B0"/><ellipse cx="6" cy="0" rx="4.5" ry="3" fill="#F4D9B0"/>' +
+      '<ellipse cx="-6" cy="0" rx="4.5" ry="3" fill="#8A5A2B"/><ellipse cx="6" cy="0" rx="4.5" ry="3" fill="#8A5A2B"/>' +
       '<ellipse cx="-11" cy="-29" rx="4.5" ry="8" fill="#8A5A2B" transform="rotate(14 -11 -29)"/>' +
       '<ellipse cx="11" cy="-29" rx="4.5" ry="8" fill="#8A5A2B" transform="rotate(-14 11 -29)"/>' +
       '<circle cx="0" cy="-30" r="11" fill="#B9722E"/>' +
