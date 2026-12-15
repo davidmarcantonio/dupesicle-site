@@ -25,6 +25,7 @@
       <div class="nav-links">
         <a class="optional" href="#try">Try it</a>
         <a class="optional" href="#how">How it works</a>
+        <a class="optional" href="#features">Features</a>
         <a href="#privacy">Privacy</a>
         <a href="support/">Support</a>
       </div>
@@ -94,6 +95,50 @@
           <p>The extras move to Recently Deleted in Photos, where they wait 30 days in case you want one back.</p>
         </li>
       </ol>
+    </div>
+  </section>
+
+  <section class="section flush-top" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Go straight to the photos you care about</h2>
+        <p>A big library can turn up thousands of sets. Narrow them down here the same way you do in the app.</p>
+      </div>
+      <div class="demo" id="finder">
+        <div class="demo-head">
+          <h3>Look-alikes, 6 sets</h3>
+          <p>Sample results</p>
+        </div>
+        <div class="finder-search">
+          <label for="finder-query">Filter the sets</label>
+          <input id="finder-query" type="search" placeholder="Dog, beach, 2024, an album or keyword" autocomplete="off" spellcheck="false">
+          <p class="finder-hints" id="finder-hints" hidden>Try <button type="button" data-query="dog">dog</button>, <button type="button" data-query="beach">beach</button> or <button type="button" data-query="2024">2024</button>.</p>
+        </div>
+        <div class="chips" id="finder-chips" role="group" aria-label="Kinds of sets"></div>
+        <ul class="finder-list" id="finder-list"></ul>
+        <noscript><p class="demo-empty">The filter demo needs JavaScript. In the app, you tap a pill or type a word to narrow the sets.</p></noscript>
+        <p class="finder-status" id="finder-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="features">
+        <div>
+          <h3>Narrow it down with one tap</h3>
+          <p>Pills above your results sort the sets by kind: same moment, different times, cropped, edited, screenshots and more. Each one shows how many sets it holds, so you can clear the easy ones first.</p>
+        </div>
+        <div>
+          <h3>Type what is in the photo</h3>
+          <p>Dupesicle works out what each photo shows, right on your device. Type <em>dog</em> and you see only the duplicate sets with dogs in them. Albums, keywords, captions and years work too.</p>
+        </div>
+        <div>
+          <h3>Spot the AI versions</h3>
+          <p>When a photo is marked as edited or made with AI, such as after Clean Up in Photos, Dupesicle labels it and gives those sets their own pill. The retouched copy sits next to the original, and you choose which to keep.</p>
+          <p class="fine">Dupesicle reads the mark the editing tool leaves in the photo. A photo without one may still have been edited.</p>
+        </div>
+        <div>
+          <h3>See the details that matter to you</h3>
+          <p>Size and format, camera and lens, exposure, date, file name, albums, keywords, captions. There are 17 details in all, and you choose in Settings which ones appear under each photo.</p>
+        </div>
+      </div>
     </div>
   </section>
 
