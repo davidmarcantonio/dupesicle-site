@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dupesicle: find and trash duplicate photos on Mac, iPhone and iPad</title>
+<meta name="description" content="Dupesicle finds the duplicate and look-alike photos in your library, shows them side by side, and lets you decide which ones go. $4.99 once, for Mac, iPhone and iPad.">
+<meta property="og:title" content="Dupesicle">
+<meta property="og:description" content="Two of everything? Keep the good one. A duplicate photo finder for Mac, iPhone and iPad.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffae2b">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="wordmark" href="./">Dupesicle</a>
+      <div class="nav-links">
+        <a class="optional" href="#try">Try it</a>
+        <a class="optional" href="#how">How it works</a>
+        <a href="#privacy">Privacy</a>
+        <a href="support/">Support</a>
+      </div>
+    </nav>
+    <div class="hero">
+      <div class="hero-copy">
+        <h1><span>Two of everything?</span> <span>Keep the good one.</span></h1>
+        <p class="hero-lede">Dupesicle finds the duplicate and look-alike photos in your library, shows them side by side, and lets you decide which ones go.</p>
+        <div class="cta-row">
+          <span class="pill">Coming to the App Store</span>
+          <span>$4.99, once. Mac, iPhone and iPad.</span>
+        </div>
+      </div>
+      <svg class="hero-pop" viewBox="250 110 524 800" role="img" aria-label="A twin ice pop snapping into two halves: one solid, one faded.">
+        <g class="pop-dupe">
+          <rect x="584" y="570" width="72" height="290" rx="36" fill="#FFB868"/>
+          <path d="M513,210 A60,60 0 0 1 573,150 L615,150 A112,112 0 0 1 727,262 L727,610 A40,40 0 0 1 687,650 L531,650 A18,18 0 0 1 513,632 Z" fill="#FFD9AE"/>
+        </g>
+        <g class="pop-keep">
+          <rect x="368" y="570" width="72" height="290" rx="36" fill="#FFE9C7"/>
+          <path d="M297,262 A112,112 0 0 1 409,150 L451,150 A60,60 0 0 1 511,210 L511,632 A18,18 0 0 1 493,650 L337,650 A40,40 0 0 1 297,610 Z" fill="#FFFFFF"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section flush-bottom" id="try">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Try the whole thing</h2>
+        <p>Tap photos to switch them between Keep and Trash, then press the button. In the app, the extras go to Recently Deleted.</p>
+      </div>
+      <div class="demo" id="demo">
+        <div class="demo-head">
+          <h3>Look-alikes, 4 photos</h3>
+          <p>Taken 9 seconds apart</p>
+        </div>
+        <div class="demo-grid" id="demo-grid"></div>
+        <noscript><p class="demo-empty">The demo needs JavaScript. The app itself works the same way: pick the photos to keep, and the rest go to Recently Deleted.</p></noscript>
+        <div class="demo-foot">
+          <p class="demo-summary" id="demo-summary" role="status" aria-live="polite"></p>
+          <button class="pill small" id="demo-action" type="button" hidden></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <h2>Three steps, no homework</h2>
+      <ol class="steps">
+        <li>
+          <div class="step-number" aria-hidden="true">1</div>
+          <h3>Scan</h3>
+          <p>Dupesicle reads your photo library and finds exact copies and near-identical shots. Nothing is changed while it looks.</p>
+        </li>
+        <li>
+          <div class="step-number" aria-hidden="true">2</div>
+          <h3>Review</h3>
+          <p>Each set appears side by side with the best one already picked. Tap any photo to change your mind.</p>
+        </li>
+        <li>
+          <div class="step-number" aria-hidden="true">3</div>
+          <h3>Trash</h3>
+          <p>The extras move to Recently Deleted in Photos, where they wait 30 days in case you want one back.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section peach" id="privacy">
+    <div class="wrap split">
+      <h2>Your photos never leave your device</h2>
+      <ul class="plain-list">
+        <li><strong>No uploads.</strong> All the matching happens on your Mac, iPhone or iPad.</li>
+        <li><strong>No account.</strong> There is nothing to sign up for and nothing to log in to.</li>
+        <li><strong>No data collected.</strong> No analytics, no tracking, no ads. <a href="privacy/">Read the privacy policy.</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="price">
+    <div class="wrap price">
+      <div class="price-figure">$4.99</div>
+      <div class="price-copy">
+        <h2>Pay once. No subscription.</h2>
+        <p>One purchase covers Dupesicle on your Mac, iPhone and iPad. There are no in-app purchases and no limits on how many photos you clean up.</p>
+        <p>Not on the App Store yet. It is on the way.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      <a class="wordmark" href="./">Dupesicle</a>
+      <p>Requires macOS 27 on a Mac with Apple silicon, iOS 27 or iPadOS 27.</p>
+    </div>
+    <div class="footer-links">
+      <a href="privacy/">Privacy policy</a>
+      <a href="support/">Contact support</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
