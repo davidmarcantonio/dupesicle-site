@@ -37,7 +37,8 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 12px;
+  padding: 3px 10px;
+  border: 2px solid transparent;
   border-radius: 999px;
   font-size: 0.875em;
   font-weight: 700;
@@ -45,4 +46,5 @@
 }
 .ds-tag svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .ds-tag.keep { background: var(--ds-orange); }
-.ds-tag.trash { background: var(--ds-peach); box-shadow: inset 0 0 0 1.5px var(--ds-orange-text); }
+/* Dashed, as in the app: the outline says Trash even where the colours cannot be told apart. */
+.ds-tag.trash { background: var(--ds-peach); border: 2px dashed var(--ds-orange-text); }
