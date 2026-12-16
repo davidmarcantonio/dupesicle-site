@@ -133,11 +133,11 @@ a.pill:hover { color: var(--peach); }
   overflow: visible;
 }
 .pop-keep, .pop-dupe { transform-origin: 512px 660px; }
-/* The resting pose and fade of the asset kit: 4.8 degrees and 13 units each way, 45% solid.
+/* The resting pose and fade of the asset kit: 4.8 degrees and 13 units each way, 55% solid.
    Each half carries its own shadow (the filter in the markup), so the faded half fades as one
    piece and its shadow does not show through it. */
 .pop-keep { transform: translate(-13.2px) rotate(-4.8deg); }
-.pop-dupe { transform: translate(13.2px) rotate(4.8deg); opacity: 0.45; }
+.pop-dupe { transform: translate(13.2px) rotate(4.8deg); opacity: 0.55; }
 
 @media (prefers-reduced-motion: no-preference) {
   .pop-keep { animation: snap-keep 1s 0.5s both cubic-bezier(0.2, 0.9, 0.2, 1); }

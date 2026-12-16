@@ -11,6 +11,6 @@ lives in the app repository at `Design/AssetKit/` (private). This site keeps cop
 Rules:
 
 - Do not redraw the pop or edit these copies here. Change the kit, rebuild it, and copy the files over.
-- Both halves of the pop are orange. The left half is solid, the right half is faded to 45%.
+- Both halves of the pop are orange. The left half is solid, the right half is faded to 55%.
 - The pop sits on white or cream, not on orange.
 - Orange words and small icons use `--orange-deep` (`#a64c00`, which passes 4.5 to 1 on white, cream and peach). The pop's orange is for fills with ink words on top.
