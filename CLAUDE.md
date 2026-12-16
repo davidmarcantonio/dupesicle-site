@@ -1,0 +1,17 @@
+# dupesicle-site
+
+## Artwork and colours
+
+The pop, the favicons, the share card and the colours come from the Dupesicle asset kit, which
+lives in the app repository at `Design/AssetKit/` (private). This site keeps copies:
+
+- `assets/brand/`: `pop-split.svg`, `pop-joined.svg`, `favicon.svg`, `icon-512.png`, `tokens.css`, `components.css`
+- `favicon.ico`, `assets/favicon.png`, `assets/apple-touch-icon.png`, `assets/share-card.png`
+
+Rules:
+
+- Do not redraw the pop or edit these copies here. Change the kit, rebuild it, and copy the files over.
+- Both halves of the pop are orange. The left half is solid, the right half is faded to 45%.
+- The pop sits on white or cream, not on orange.
+- Orange words and small icons use `--orange-deep` (`#b85400`). The pop's orange is for fills with ink words on top.
+- The site does not mention an iPhone app.

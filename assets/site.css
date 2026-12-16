@@ -2,7 +2,7 @@
   --ink: #2b1600;
   --ink-soft: #5c3a1e;
   --orange: #ff8a14;
-  --orange-deep: #c24e00;
+  --orange-deep: #b85400;
   --peach: #ffe7c7;
   --cream: #fff6ea;
   --line: #e8d2b4;
@@ -58,7 +58,8 @@ h1, h2, h3, p { margin: 0; }
 
 /* Header and hero */
 .masthead {
-  background: linear-gradient(#ffae2b, #ff6b00);
+  /* The same white-to-cream as the app icon's tile, so the orange pop reads as it does there. */
+  background: linear-gradient(#ffffff, #ffefd9);
   padding: 0 var(--gutter);
   overflow: hidden;
 }
@@ -129,11 +130,12 @@ a.pill:hover { color: var(--peach); }
   min-width: 220px;
   margin: 0 auto;
   align-self: flex-end;
-  filter: drop-shadow(0 18px 20px rgba(122, 46, 0, 0.35));
+  filter: drop-shadow(0 18px 20px rgba(122, 46, 0, 0.22));
 }
 .pop-keep, .pop-dupe { transform-origin: 512px 660px; }
-.pop-keep { transform: rotate(-4.5deg); }
-.pop-dupe { transform: rotate(4.5deg); opacity: 0.62; }
+/* The resting pose and fade of the asset kit: 4.8 degrees and 13 units each way, 45% solid. */
+.pop-keep { transform: translate(-13.2px) rotate(-4.8deg); }
+.pop-dupe { transform: translate(13.2px) rotate(4.8deg); opacity: 0.45; }
 
 @media (prefers-reduced-motion: no-preference) {
   .pop-keep { animation: snap-keep 1s 0.5s both cubic-bezier(0.2, 0.9, 0.2, 1); }
@@ -619,7 +621,7 @@ a.pill:hover { color: var(--peach); }
     min-width: 0;
     max-width: none;
     margin: 0 4px -34px 0;
-    filter: drop-shadow(0 8px 10px rgba(122, 46, 0, 0.35));
+    filter: drop-shadow(0 8px 10px rgba(122, 46, 0, 0.22));
   }
 
   .section { padding-top: 28px; padding-bottom: 44px; }

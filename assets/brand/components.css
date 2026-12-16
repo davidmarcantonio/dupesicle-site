@@ -1,0 +1,48 @@
+/* Dupesicle buttons and tags for the web. Needs tokens.css. Part of Design/AssetKit. */
+
+/* Buttons: at least 44px tall, words in ink or white, never orange words on white. */
+.ds-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: var(--ds-min-target);
+  padding: 12px 24px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+.ds-button:focus-visible { outline: 3px solid var(--ds-ink); outline-offset: 3px; }
+.ds-button[disabled], .ds-button[aria-disabled="true"] { opacity: 0.45; cursor: default; }
+
+/* The one main action on a screen. */
+.ds-button.primary { background: var(--ds-ink); color: #ffffff; }
+.ds-button.primary:hover { background: #4a2a08; }
+/* The main action inside the app's own screens: orange fill, ink words. */
+.ds-button.orange { background: var(--ds-orange); color: var(--ds-ink); }
+.ds-button.orange:hover { background: #ff9a33; }
+/* Everything else. */
+.ds-button.secondary { background: transparent; color: var(--ds-ink); border-color: var(--ds-ink); }
+.ds-button.secondary:hover { background: var(--ds-peach); }
+/* Low-key actions beside a main one. */
+.ds-button.quiet { background: var(--ds-peach); color: var(--ds-ink); }
+.ds-button.quiet:hover { background: #ffdcae; }
+
+/* Keep and Trash tags. The words and the icon carry the meaning; the colour only backs it up. */
+.ds-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.875em;
+  font-weight: 700;
+  color: var(--ds-ink);
+}
+.ds-tag svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ds-tag.keep { background: var(--ds-orange); }
+.ds-tag.trash { background: var(--ds-peach); box-shadow: inset 0 0 0 1.5px var(--ds-orange-text); }
