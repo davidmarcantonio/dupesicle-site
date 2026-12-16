@@ -14,4 +14,3 @@ Rules:
 - Both halves of the pop are orange. The left half is solid, the right half is faded to 45%.
 - The pop sits on white or cream, not on orange.
 - Orange words and small icons use `--orange-deep` (`#b85400`). The pop's orange is for fills with ink words on top.
-- The site does not mention an iPhone app.
