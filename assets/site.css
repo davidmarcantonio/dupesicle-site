@@ -1,11 +1,12 @@
 :root {
-  --ink: #2b1600;
+  /* Colours come from the asset kit (brand/tokens.css). Only the names are set here. */
+  --ink: var(--ds-ink);
   --ink-soft: #5c3a1e;
-  --orange: #ff8a14;
-  --orange-deep: #a64c00;
-  --peach: #ffe7c7;
-  --cream: #fff6ea;
-  --line: #e8d2b4;
+  --orange: var(--ds-orange);
+  --orange-deep: var(--ds-orange-text);
+  --peach: var(--ds-peach);
+  --cream: var(--ds-cream);
+  --line: var(--ds-line);
   --white: #ffffff;
   --display: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -27,7 +28,7 @@ body {
 }
 
 a { color: var(--ink); }
-a:hover { color: #7a2e00; }
+a:hover { color: var(--orange-deep); }
 a:focus-visible,
 button:focus-visible {
   outline: 3px solid var(--ink);
@@ -74,6 +75,8 @@ h1, h2, h3, p { margin: 0; }
   padding: 28px 0;
 }
 .wordmark { font-size: 1.875rem; text-decoration: none; }
+/* The kit's flat mark, which is the one for small sizes. */
+.wordmark img { height: 1.15em; width: auto; margin-right: 0.3em; }
 .nav-links {
   display: flex;
   flex-wrap: wrap;
@@ -110,40 +113,36 @@ h1, h2, h3, p { margin: 0; }
   margin-top: 36px;
   font-weight: 700;
 }
-.pill {
+/* A statement, not a button: nothing happens when it is pressed, so it does not look pressable. */
+.status {
   display: inline-block;
-  background: var(--ink);
-  color: var(--white);
-  font-weight: 700;
-  font-size: 1.375rem;
-  text-decoration: none;
-  padding: 18px 30px;
-  border-radius: 999px;
-  border: 0;
-  cursor: pointer;
+  background: var(--peach);
+  border: 1px solid var(--line);
+  font-size: 1.25rem;
+  padding: 12px 22px;
+  border-radius: var(--ds-radius-control);
 }
-a.pill:hover { color: var(--peach); }
-.pill.small { font-size: 1.25rem; padding: 16px 26px; }
+/* The kit's button, at this site's larger text size. */
+.ds-button { font-size: 1.25rem; padding: 16px 26px; }
 
+/* The two halves are the asset kit's own files (pop-keeper.svg, pop-dupe.svg), placed where
+   they sit in the kit's 552 by 800 drawing and turned about its pivot to the kit's resting
+   pose: 4.8 degrees and 13.2 units each way. The fade is in the duplicate's file. */
 .hero-pop {
+  position: relative;
   flex: 0 1 400px;
   min-width: 220px;
+  aspect-ratio: 552 / 800;
   margin: 0 auto;
   align-self: flex-end;
-  overflow: visible;
 }
-.pop-keep, .pop-dupe { transform-origin: 512px 660px; }
-/* The resting pose and fade of the asset kit: 4.8 degrees and 13 units each way, 55% solid.
-   Each half carries its own shadow (the filter in the markup), so the faded half fades as one
-   piece and its shadow does not show through it. */
-.pop-keep { transform: translate(-13.2px) rotate(-4.8deg); }
-.pop-dupe { transform: translate(13.2px) rotate(4.8deg); opacity: 0.55; }
+.hero-pop img { position: absolute; top: 2.5%; width: 46.014%; height: 93.75%; }
+.pop-keep { left: 7.428%; transform-origin: 92.52% 70.667%; transform: translate(-5.197%) rotate(-4.8deg); }
+.pop-dupe { left: 46.558%; transform-origin: 7.48% 70.667%; transform: translate(5.197%) rotate(4.8deg); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .pop-keep { animation: snap-keep 1s 0.5s both cubic-bezier(0.2, 0.9, 0.2, 1); }
-  .pop-dupe { animation: snap-dupe 1s 0.5s both cubic-bezier(0.2, 0.9, 0.2, 1); }
-  @keyframes snap-keep { from { transform: rotate(0); } }
-  @keyframes snap-dupe { from { transform: rotate(0); opacity: 1; } }
+  .pop-keep, .pop-dupe { animation: snap 1s 0.5s both cubic-bezier(0.2, 0.9, 0.2, 1); }
+  @keyframes snap { from { transform: none; } }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -235,21 +234,8 @@ a.pill:hover { color: var(--peach); }
   gap: 8px;
   margin-top: 14px;
 }
-.tag {
-  display: inline-block;
-  white-space: nowrap;
-  font-weight: 700;
-  font-size: 1.1875rem;
-  border-radius: 999px;
-  padding: 4px 14px;
-  background: var(--peach);
-  border: 2px dashed var(--orange-deep);
-}
-.photo[aria-pressed="true"] .tag {
-  padding: 6px 16px;
-  background: var(--orange);
-  border: 0;
-}
+/* Keep and Trash are the kit's tags: a word with an icon, at this site's larger text size. */
+.photo .ds-tag { white-space: nowrap; font-size: 1.1875rem; padding: 4px 14px; }
 .photo-size { font-size: 1.0625rem; }
 .photo-size span { display: block; white-space: nowrap; }
 
@@ -614,7 +600,7 @@ a.pill:hover { color: var(--peach); }
     font-size: 1rem;
     line-height: 1.3;
   }
-  .cta-row .pill { font-size: 1rem; padding: 9px 16px; cursor: default; white-space: nowrap; }
+  .cta-row .status { font-size: 1rem; padding: 8px 14px; white-space: nowrap; }
   .cta-row span:last-child { text-wrap: balance; }
   p { text-wrap: pretty; }
   /* The pop stands beside the price with its sticks running off the bottom of the hero. */
@@ -637,11 +623,11 @@ a.pill:hover { color: var(--peach); }
   .demo-head h3 { font-size: 1.25rem; }
   .demo-grid { gap: 12px; }
   .photo-meta { margin-top: 8px; gap: 4px; }
-  .tag { font-size: 1rem; }
+  .photo .ds-tag { font-size: 1rem; padding: 3px 10px; }
   .photo-size { font-size: 0.9375rem; }
   .demo-foot { margin-top: 16px; padding-top: 16px; }
   .demo-summary { font-size: 1.125rem; }
-  .demo-foot .pill.small { width: 100%; font-size: 1.125rem; padding: 14px 20px; }
+  .demo-foot .ds-button { width: 100%; font-size: 1.125rem; padding: 14px 20px; }
 
   /* Steps: the number sits beside its text instead of above it. */
   .steps { margin-top: 24px; gap: 24px; grid-template-columns: 1fr; }
@@ -661,13 +647,13 @@ a.pill:hover { color: var(--peach); }
 }
 /* 320-point-wide iPhones: keep the pill on one line beside the pop. */
 @media (max-width: 350px) {
-  .cta-row .pill { font-size: 0.9375rem; padding: 9px 13px; }
+  .cta-row .status { font-size: 0.9375rem; padding: 8px 12px; }
   .hero-pop { width: 68px; margin-bottom: -28px; }
   .section h2 { font-size: 1.75rem; }
 }
 
 /* Navigation on touch screens. The wordmark gets a full-height tap target everywhere. */
-.wordmark { display: inline-block; padding: 6px 0; }
+.wordmark { display: inline-flex; align-items: center; padding: 6px 0; white-space: nowrap; }
 .nav { padding-top: 22px; padding-bottom: 22px; }
 /* iPad upright, small iPads and phones on their side: all six items on one row. */
 @media (min-width: 601px) and (max-width: 1000px) {
@@ -676,9 +662,11 @@ a.pill:hover { color: var(--peach); }
 }
 @media (max-width: 600px) {
   .nav { padding-top: 0; padding-bottom: 0; }
+  /* A phone's row has no room for the mark beside the name and the links. */
+  .nav .wordmark img { display: none; }
 }
-/* Phones wide enough for it also get the Features link; 320-point phones keep two links. */
-@media (min-width: 375px) and (max-width: 600px) {
+/* Phones wide enough for it also get a third link; narrower ones keep two. */
+@media (min-width: 390px) and (max-width: 600px) {
   .nav-links { gap: 14px; }
   .nav-links .optional.phone { display: inline; }
 }
