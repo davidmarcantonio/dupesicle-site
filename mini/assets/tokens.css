@@ -1,0 +1,14 @@
+/* Dupesicle colours and sizes. Written by Design/AssetKit/build/generate.py: do not edit by hand. */
+:root {
+  --ds-orange: #ff8a14;
+  --ds-orange-text: #a64c00;
+  --ds-ink: #2b1600;
+  --ds-peach: #ffe7c7;
+  --ds-cream: #fff6ea;
+  --ds-line: #e8d2b4;
+  --ds-stick: #ddaf74;
+  --ds-fade: 0.55;
+  --ds-radius-control: 12px;
+  --ds-radius-card: 20px;
+  --ds-min-target: 44px;
+}
