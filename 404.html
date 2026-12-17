@@ -9,23 +9,27 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
+<link rel="stylesheet" href="/assets/brand/tokens.css">
+<link rel="stylesheet" href="/assets/brand/components.css">
 <style>
+  /* The same white-to-cream as the home page masthead, so the orange pop shows. */
   body { margin: 0; min-height: 100vh; display: grid; place-items: center; text-align: center;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 1.25rem; line-height: 1.5;
-    color: #2b1600; background: linear-gradient(#ffae2b, #ff6b00); padding: 24px; box-sizing: border-box; }
-  h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 16px; }
+    color: var(--ds-ink); background: linear-gradient(#ffffff, #ffefd9); padding: 24px; box-sizing: border-box; }
+  img { display: block; width: auto; height: clamp(140px, 26vh, 220px); margin: 0 auto 32px; }
+  h1 { font-size: clamp(2.25rem, 6vw, 4rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; margin: 0 auto 16px; max-width: 16em; text-wrap: balance; }
   p { margin: 0 0 32px; }
-  a { display: inline-block; background: #2b1600; color: #fff; font-weight: 700; text-decoration: none;
-    padding: 18px 30px; border-radius: 999px; }
-  @media (max-width: 480px) { body { font-size: 1.125rem; } a { padding: 14px 22px; } }
-  a:focus-visible { outline: 3px solid #2b1600; outline-offset: 4px; }
+  .ds-button { font-size: 1.25rem; padding: 16px 28px; }
+  @media (max-width: 480px) { body { font-size: 1.125rem; } .ds-button { font-size: 1.125rem; padding: 14px 22px; } }
 </style>
 </head>
 <body>
 <main>
+  <img src="/assets/brand/pop-split.svg" alt="" width="552" height="750">
   <h1>No duplicate of this page. No original, either.</h1>
   <p>The page you were looking for is not here.</p>
-  <a href="/">Go to the Dupesicle home page</a>
+  <a class="ds-button primary" href="/">Go to the Dupesicle home page</a>
 </main>
 </body>
 </html>
