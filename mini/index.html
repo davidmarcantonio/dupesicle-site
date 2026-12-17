@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MiniDupesicle: clear duplicate photos on your iPhone with a swipe</title>
-<meta name="description" content="MiniDupesicle finds the photos you have more than once on your iPhone and shows each set side by side. Swipe up to trash the extra, swipe down to keep them all.">
+<title>MiniDupesicle: clear duplicate photos on your iPhone with a tap</title>
+<meta name="description" content="MiniDupesicle finds the photos you have more than once on your iPhone and shows each set side by side. One tap keeps them all. Mark the extra, and one tap sends it to the Trash bin.">
 <link rel="canonical" href="https://dupesicle.app/mini/">
 <meta property="og:site_name" content="MiniDupesicle">
-<meta property="og:title" content="MiniDupesicle: clear duplicate photos with a swipe">
-<meta property="og:description" content="Turn your iPhone sideways and sort your duplicate photos with one thumb. Swipe up to trash the extra, swipe down to keep them all.">
+<meta property="og:title" content="MiniDupesicle: clear duplicate photos with a tap">
+<meta property="og:description" content="Turn your iPhone sideways and sort your duplicate photos with one thumb. One tall button keeps a set or trashes the extras.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dupesicle.app/mini/">
 <meta property="og:image" content="https://dupesicle.app/mini/assets/icon-512.png">
@@ -43,13 +43,13 @@
     <div class="hero">
       <h1>Duplicate photos, sorted with one thumb.</h1>
       <div class="hero-side">
-        <p class="hero-lede">MiniDupesicle finds the photos you have more than once on your iPhone and shows each set side by side. Swipe up to trash the extra. Swipe down to keep them all.</p>
+        <p class="hero-lede">MiniDupesicle finds the photos you have more than once on your iPhone and shows each set side by side. One tap keeps them all. Mark the extra, and one tap sends it to the Trash bin.</p>
         <p class="status"><span class="status-pill">Coming to the App Store</span> <span>For iPhone, held sideways.</span></p>
       </div>
     </div>
 
     <div class="try" id="try">
-      <p class="try-hint" id="try-hint">This is the app's review screen, and it works. Drag the <strong>Swipe</strong> handle up or down, or tap <strong>Yes</strong> or <strong>No</strong>. Tap a photo to switch it between Keep and Trash.</p>
+      <p class="try-hint" id="try-hint">This is the app's review screen, and it works. Tap a photo to switch it between Keep and Trash. Then tap the tall button: the orange half trashes the marked photos, the other half keeps them all.</p>
 
       <div class="phone" id="phone" data-side="right" data-look="light">
         <div class="screen">
@@ -65,20 +65,18 @@
           </div>
 
           <div class="set" id="set">
-            <noscript><p class="set-line">The demo needs JavaScript. In the app, each set of matching photos appears here side by side, with a strip at the side where you swipe up for Yes and down for No.</p></noscript>
+            <noscript><p class="set-line">The demo needs JavaScript. In the app, each set of matching photos appears here side by side, with one tall button at the side that keeps the set or trashes the photos you marked.</p></noscript>
           </div>
 
-          <div class="strip" id="strip">
-            <button type="button" class="end yes" id="yes" data-act="yes">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20V5M5 12l7-7 7 7"/></svg>
-              <span class="end-word">Yes</span>
-              <span class="end-text" id="yes-text"></span>
+          <div class="decide" id="decide">
+            <button type="button" class="half trash" id="trash-marked">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>
+              <span class="half-word" id="trash-word"></span>
+              <span class="half-text" id="trash-text"></span>
             </button>
-            <div class="handle" id="handle" aria-hidden="true">Swipe</div>
-            <button type="button" class="end no" id="no" data-act="no">
-              <span class="end-word">No</span>
-              <span class="end-text" id="no-text"></span>
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v15M5 12l7 7 7-7"/></svg>
+            <button type="button" class="half keep" id="keep-all">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/></svg>
+              <span class="half-word" id="keep-word"></span>
             </button>
           </div>
         </div>
@@ -89,7 +87,7 @@
         <div class="try-controls">
           <button type="button" class="ds-button secondary" id="undo-out" disabled>Undo</button>
           <fieldset class="choice">
-            <legend>Swipe strip</legend>
+            <legend>Keep and Trash button</legend>
             <label><input type="radio" name="side" value="left"> <span>Left side</span></label>
             <label><input type="radio" name="side" value="right" checked> <span>Right side</span></label>
           </fieldset>
@@ -107,7 +105,7 @@
 <main id="main">
   <section class="section" id="how">
     <div class="wrap">
-      <h2>Scan, swipe, empty the bin</h2>
+      <h2>Scan, tap, empty the bin</h2>
       <ol class="steps">
         <li>
           <div class="step-number" aria-hidden="true">1</div>
@@ -116,8 +114,8 @@
         </li>
         <li>
           <div class="step-number" aria-hidden="true">2</div>
-          <h3>Swipe</h3>
-          <p>One set at a time, side by side, with the extras marked Trash. Swipe up for Yes and the marked photos go in the Trash bin. Swipe down for No and every photo in the set is kept.</p>
+          <h3>Tap</h3>
+          <p>One set at a time, side by side. A tall button at the side keeps every photo in the set. When a photo is marked Trash, the top half of the button turns orange and sends the marked photos to the Trash bin.</p>
         </li>
         <li>
           <div class="step-number" aria-hidden="true">3</div>
@@ -134,11 +132,11 @@
       <div class="details">
         <div>
           <h3>Left thumb or right</h3>
-          <p>Put the swipe strip on whichever side of the screen suits you. The other buttons move to the opposite side.</p>
+          <p>Put the Keep and Trash button on whichever side of the screen suits you. The other buttons move to the opposite side.</p>
         </div>
         <div>
-          <h3>Swiping is never the only way</h3>
-          <p>Yes and No are large buttons as well. Tap them if you would rather not swipe.</p>
+          <h3>One big button, no swiping</h3>
+          <p>There are no gestures to learn. The button that decides on a set is as tall as the screen, and it always says what a tap will do.</p>
         </div>
         <div>
           <h3>You can see why</h3>
@@ -218,7 +216,7 @@
         <h3>I trashed a photo by mistake. Can I get it back?</h3>
         <p>Yes, for 30 days. Open the Photos app, go to Recently Deleted, choose the photo and press Recover. After 30 days Photos removes it for good.</p>
         <h3>Does it ever delete anything on its own?</h3>
-        <p>No. Swiping only marks photos. Nothing is removed until you open the Trash bin, press the button and confirm.</p>
+        <p>No. Tapping only marks photos. Nothing is removed until you open the Trash bin, press the button and confirm.</p>
         <h3>Why do I have to hold my iPhone sideways?</h3>
         <p>So the photos in a set can sit side by side, large enough to compare. If the screen does not turn by itself, the app has a button that turns it for you.</p>
         <h3>Does it work with iCloud Photos?</h3>

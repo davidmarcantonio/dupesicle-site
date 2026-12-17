@@ -98,11 +98,12 @@ h1, h2, .wordmark, .step-number { font-weight: 800; }
   margin-top: 24px;
   font-weight: 700;
 }
+/* A statement, not a button: nothing happens when it is pressed, so it does not look pressable. */
 .status-pill {
-  background: var(--ink);
-  color: #ffffff;
+  background: var(--ds-peach);
+  border: 1px solid var(--ds-line);
   padding: 12px 22px;
-  border-radius: 999px;
+  border-radius: var(--ds-radius-control);
 }
 
 /* The demo: the app's review screen, with the app's own colours. */
@@ -184,7 +185,7 @@ div.side-button { cursor: default; }
   background: var(--glass);
   box-shadow: inset 0 0 0 1px var(--glass-edge);
 }
-.bubble svg, .end svg {
+.bubble svg {
   width: 1.6em;
   height: 1.6em;
   fill: none;
@@ -302,61 +303,40 @@ div.side-button { cursor: default; }
 .set-done h3 { font-family: var(--rounded); font-size: 1.7em; line-height: 1.1; }
 .set-done .ds-button { background: var(--ds-orange); color: var(--ds-ink); padding: 10px 22px; }
 
-/* The swipe strip: Yes at the top, the handle, No at the bottom. */
-.strip {
+/* One tall button that decides on the set. With nothing marked Trash all of it keeps the set. With a
+   photo marked, its top half turns orange and trashes the marked ones. */
+.decide {
   flex: 0 0 17cqw;
   display: flex;
   flex-direction: column;
-  gap: 1.6cqh;
-  touch-action: none;
-  -webkit-user-select: none;
-  user-select: none;
+  border-radius: 26px;
+  overflow: hidden;
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--glass-edge);
 }
-.end {
+.half {
   flex: 1 1 0;
   min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1px;
+  gap: 2px;
   padding: 0 4px;
   border: 0;
-  background: var(--glass);
-  box-shadow: inset 0 0 0 1px var(--glass-edge);
+  background: none;
   color: var(--text);
   text-align: center;
   cursor: pointer;
   font-size: clamp(0.6875rem, 1.45cqw, 0.9375rem);
 }
-.end-word { font-family: var(--rounded); font-weight: 700; font-size: 2em; line-height: 1.05; }
-.end-text { font-weight: 600; }
-.end.yes { border-radius: 30px 30px 18px 18px; background: var(--ds-orange); color: var(--ds-ink); box-shadow: none; }
-.end.yes[aria-disabled="true"] { background: var(--glass); color: var(--text-soft); box-shadow: inset 0 0 0 1px var(--glass-edge); }
-.end.no { border-radius: 18px 18px 26px 26px; }
-.phone[data-side="left"] .end.yes, .phone[data-side="right"] .end.yes { border-radius: 22px 22px 16px 16px; }
-.phone[data-side="left"] .end.no, .phone[data-side="right"] .end.no { border-radius: 16px 16px 22px 22px; }
-.end:focus-visible { outline-color: var(--text); outline-offset: -5px; }
-.handle {
-  flex: 0 0 13cqh;
-  min-height: 30px;
-  display: grid;
-  place-items: center;
-  border-radius: 999px;
-  background: var(--glass);
-  box-shadow: inset 0 0 0 1px var(--glass-edge), 0 4px 12px rgba(0, 0, 0, 0.18);
-  font-weight: 700;
-  font-size: clamp(0.8125rem, 1.7cqw, 1.0625rem);
-  cursor: grab;
-  position: relative;
-  z-index: 1;
-}
-.strip.dragging .handle { cursor: grabbing; }
-@media (prefers-reduced-motion: no-preference) {
-  .strip:not(.dragging) .handle { transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.2, 1); }
-  .strip.refused .end.yes { animation: refuse 0.3s; }
-  @keyframes refuse { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
-}
+.half svg { width: 2em; height: 2em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.half-word { font-family: var(--rounded); font-weight: 700; font-size: 1.5em; line-height: 1.1; }
+.half-text { font-weight: 600; }
+.half.trash { background: var(--ds-orange); color: var(--ds-ink); }
+.half[hidden] { display: none; }
+.half:active { filter: brightness(0.85); }
+.half:focus-visible { outline-color: var(--text); outline-offset: -5px; border-radius: 26px; }
 
 .try-foot {
   max-width: 1040px;
@@ -411,7 +391,7 @@ div.side-button { cursor: default; }
   .screen { aspect-ratio: auto; height: 300px; padding: 10px; gap: 8px; border-radius: 24px; }
   .side { display: none; }
   #undo-out { display: inline-flex; }
-  .strip { flex-basis: 88px; gap: 6px; }
+  .decide { flex-basis: 80px; border-radius: 18px; }
   .set { gap: 5px; }
   .set-count { display: none; }
   .tiles { gap: 6px; }
@@ -419,9 +399,7 @@ div.side-button { cursor: default; }
   .fact { font-size: 0.6875rem; padding: 2px 6px; top: 4px; left: 4px; }
   .fact span, .fact.bare { display: none; }
   .fact b { margin: 0; }
-  .handle { flex-basis: 38px; }
   .tiles.many .bar { font-size: 0.75rem; gap: 3px; }
-  .strip { flex-basis: 80px; }
 }
 
 /* Sections */
