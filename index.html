@@ -21,6 +21,8 @@
 <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
 <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/brand/tokens.css">
+<link rel="stylesheet" href="assets/brand/components.css">
 <link rel="stylesheet" href="assets/site.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Dupesicle", "url": "https://dupesicle.app/"}</script>
 </head>
@@ -30,7 +32,7 @@
 <header class="masthead">
   <div class="wrap">
     <nav class="nav" aria-label="Main">
-      <a class="wordmark" href="./">Dupesicle</a>
+      <a class="wordmark" href="./"><img src="assets/brand/pop-split-flat.svg" alt="" width="552" height="750">Dupesicle</a>
       <div class="nav-links">
         <a class="optional" href="#try">Try it</a>
         <a class="optional" href="#how">How it works</a>
@@ -44,25 +46,14 @@
         <h1><span>Two of everything?</span> <span>Keep the good one.</span></h1>
         <p class="hero-lede">Dupesicle finds the duplicate and look-alike photos in your library, shows them side by side, and lets you decide which ones go.</p>
         <div class="cta-row">
-          <span class="pill">Coming to the App Store</span>
+          <span class="status">Coming to the App Store</span>
           <span>$4.99, once. Mac and iPad.</span>
         </div>
       </div>
-      <svg class="hero-pop" viewBox="236 110 552 800" role="img" aria-label="A twin ice pop snapping into two halves: one solid, one faded.">
-        <defs><linearGradient id="pop-body" gradientUnits="userSpaceOnUse" x1="0" y1="150" x2="0" y2="650"><stop offset="0" stop-color="#FFA436"/><stop offset="1" stop-color="#FF7A00"/></linearGradient><filter id="pop-shadow" x="-40%" y="-20%" width="180%" height="150%"><feDropShadow dx="0" dy="25" stdDeviation="26" flood-color="#7A2E00" flood-opacity="0.22"/></filter></defs>
-        <g class="pop-dupe"><g filter="url(#pop-shadow)">
-          <rect x="584" y="570" width="72" height="290" rx="36" fill="#DDAF74"/>
-          <rect x="584" y="650" width="72" height="22" fill="#C4925A"/>
-          <path d="M513,210 A60,60 0 0 1 573,150 L615,150 A112,112 0 0 1 727,262 L727,610 A40,40 0 0 1 687,650 L531,650 A18,18 0 0 1 513,632 Z" fill="url(#pop-body)"/>
-          <rect x="551" y="212" width="28" height="210" rx="14" fill="#FFFFFF" opacity="0.34"/>
-        </g></g>
-        <g class="pop-keep"><g filter="url(#pop-shadow)">
-          <rect x="368" y="570" width="72" height="290" rx="36" fill="#DDAF74"/>
-          <rect x="368" y="650" width="72" height="22" fill="#C4925A"/>
-          <path d="M297,262 A112,112 0 0 1 409,150 L451,150 A60,60 0 0 1 511,210 L511,632 A18,18 0 0 1 493,650 L337,650 A40,40 0 0 1 297,610 Z" fill="url(#pop-body)"/>
-          <rect x="335" y="212" width="28" height="210" rx="14" fill="#FFFFFF" opacity="0.34"/>
-        </g></g>
-      </svg>
+      <div class="hero-pop" role="img" aria-label="A twin ice pop snapped into two halves: one solid, one faded.">
+        <img class="pop-dupe" src="assets/brand/pop-dupe.svg" alt="" width="254" height="750">
+        <img class="pop-keep" src="assets/brand/pop-keeper.svg" alt="" width="254" height="750">
+      </div>
     </div>
   </div>
 </header>
@@ -83,7 +74,7 @@
         <noscript><p class="demo-empty">The demo needs JavaScript. The app itself works the same way: pick the photos to keep, and the rest go to Recently Deleted.</p></noscript>
         <div class="demo-foot">
           <p class="demo-summary" id="demo-summary" role="status" aria-live="polite"></p>
-          <button class="pill small" id="demo-action" type="button" hidden></button>
+          <button class="ds-button primary" id="demo-action" type="button" hidden></button>
         </div>
       </div>
     </div>

@@ -16,6 +16,9 @@
   ];
 
   var keep, done;
+  // The same two icons as the app's tags.
+  var CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5 6.5 12 13 4.5"/></svg>';
+  var TRASH = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 4.5h11M6 4.5V3h4v1.5M4 4.5l.7 8.5h6.6l.7-8.5"/></svg>';
 
   function reset() {
     keep = PHOTOS.map(function (_, i) { return i === 0; });
@@ -52,7 +55,7 @@
       button.innerHTML =
         '<span class="photo-frame">' + picture(photo) + '</span>' +
         '<span class="photo-meta">' +
-        '<span class="tag">' + (keep[i] ? "✓ Keep" : "Trash") + '</span>' +
+        (keep[i] ? '<span class="ds-tag keep">' + CHECK + "Keep" : '<span class="ds-tag trash">' + TRASH + "Trash") + '</span>' +
         '<span class="photo-size">' + photo.size.split(", ").map(function (part) { return "<span>" + part + "</span>"; }).join(" ") + '</span>' +
         '</span>';
       button.addEventListener("click", function () {
