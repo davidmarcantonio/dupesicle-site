@@ -1,21 +1,22 @@
-// The review screen demo. Wording follows the app (Mini/Views/ReviewView.swift): Yes puts the photos
-// marked Trash in the Trash bin, No keeps every photo, and nothing is deleted from here.
+// The review screen demo. Wording follows the app (Mini/Views/ReviewView.swift): one tall button keeps
+// every photo in the set, and once a photo is marked Trash its top half puts the marked photos in the
+// Trash bin. Nothing is deleted from here.
 (function () {
   "use strict";
 
   var phone = document.getElementById("phone");
   var setBox = document.getElementById("set");
-  var strip = document.getElementById("strip");
-  var handle = document.getElementById("handle");
-  var yesButton = document.getElementById("yes");
-  var noButton = document.getElementById("no");
-  var yesText = document.getElementById("yes-text");
-  var noText = document.getElementById("no-text");
+  var decideBox = document.getElementById("decide");
+  var trashButton = document.getElementById("trash-marked");
+  var keepButton = document.getElementById("keep-all");
+  var trashWord = document.getElementById("trash-word");
+  var trashText = document.getElementById("trash-text");
+  var keepWord = document.getElementById("keep-word");
   var status = document.getElementById("try-status");
   var bin = document.getElementById("bin");
   var badge = document.getElementById("bin-badge");
   var undoButtons = [document.getElementById("undo-in"), document.getElementById("undo-out")];
-  if (!phone || !setBox || !strip || !handle || !yesButton || !noButton) return;
+  if (!phone || !setBox || !decideBox || !trashButton || !keepButton) return;
 
   function svg(body) {
     return '<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' + body + "</svg>";
@@ -90,8 +91,7 @@
     badge.hidden = binCount === 0;
     badge.textContent = binCount;
     bin.setAttribute("aria-label", "Trash bin, " + photos(binCount));
-    strip.hidden = done;
-    strip.style.display = done ? "none" : "";
+    decideBox.style.display = done ? "none" : "";
 
     if (done) {
       var said = binCount === 0 ? "Nothing is marked for the trash."
@@ -127,11 +127,12 @@
       }).join("") + "</div>";
 
     var kept = count - trash.length;
-    yesText.textContent = trash.length === 0 ? "Mark a photo first" : "Trash " + trash.length + ", keep " + kept;
-    noText.textContent = count === 2 ? "Keep both" : "Keep all " + count;
-    yesButton.setAttribute("aria-disabled", trash.length === 0 ? "true" : "false");
-    yesButton.setAttribute("aria-label", "Yes. " + yesText.textContent);
-    noButton.setAttribute("aria-label", "No. " + noText.textContent);
+    var every = count === 2 ? "both" : "all " + count;
+    trashButton.hidden = trash.length === 0;
+    trashWord.textContent = "Trash " + trash.length;
+    trashText.textContent = "Keep " + kept;
+    trashButton.setAttribute("aria-label", "Trash " + trash.length + ", keep " + kept);
+    keepWord.textContent = "Keep " + every;
   }
 
   function say(text) { if (status) status.textContent = text; }
@@ -139,20 +140,15 @@
   function decide(act) {
     if (index >= SETS.length) return;
     var trash = marks[index];
-    if (act === "yes") {
-      if (trash.length === 0) {
-        say("Mark a photo first. Tap a photo to mark it Trash.");
-        strip.classList.remove("refused");
-        void strip.offsetWidth;
-        strip.classList.add("refused");
-        return;
-      }
+    var count = SETS[index].photos.length;
+    if (act === "trash") {
+      if (trash.length === 0) return;
       history.push({ index: index, added: trash.length });
       binCount += trash.length;
       say(photos(trash.length) + " in the Trash bin. Nothing is deleted yet.");
     } else {
       history.push({ index: index, added: 0 });
-      say("All kept.");
+      say("Kept " + (count === 2 ? "both" : "all " + count) + ".");
     }
     index += 1;
     render();
@@ -182,52 +178,8 @@
 
   undoButtons.forEach(function (button) { if (button) button.addEventListener("click", undo); });
 
-  // Swipe anywhere in the strip. A press that does not travel is a tap on whatever is under it.
-  var startY = null;
-  var moved = false;
-  function travel() { return Math.min(60, strip.clientHeight * 0.2); }
-
-  strip.addEventListener("pointerdown", function (event) {
-    if (event.button) return;
-    startY = event.clientY;
-    moved = false;
-    strip.setPointerCapture(event.pointerId);
-    strip.classList.add("dragging");
-  });
-  // Keeps a drag from selecting the page's text.
-  strip.addEventListener("mousedown", function (event) { event.preventDefault(); });
-  strip.addEventListener("pointermove", function (event) {
-    if (startY === null) return;
-    var dy = event.clientY - startY;
-    if (Math.abs(dy) > 10) moved = true;
-    var max = travel();
-    handle.style.transform = "translateY(" + Math.max(-max, Math.min(max, dy)) + "px)";
-  });
-  function release(event, cancelled) {
-    if (startY === null) return;
-    var dy = event.clientY - startY;
-    startY = null;
-    strip.classList.remove("dragging");
-    handle.style.transform = "";
-    if (cancelled) return;
-    var need = travel() * 0.75;
-    if (moved) {
-      if (dy <= -need) decide("yes");
-      else if (dy >= need) decide("no");
-      return;
-    }
-    var under = document.elementFromPoint(event.clientX, event.clientY);
-    var end = under && under.closest("[data-act]");
-    if (end) decide(end.getAttribute("data-act"));
-  }
-  strip.addEventListener("pointerup", function (event) { release(event, false); });
-  strip.addEventListener("pointercancel", function (event) { release(event, true); });
-  // Pointer presses are handled above. This is for the keyboard and for assistive technology.
-  strip.addEventListener("click", function (event) {
-    if (event.detail !== 0) return;
-    var end = event.target.closest("[data-act]");
-    if (end) decide(end.getAttribute("data-act"));
-  });
+  trashButton.addEventListener("click", function () { decide("trash"); });
+  keepButton.addEventListener("click", function () { decide("keep"); });
 
   Array.prototype.forEach.call(document.querySelectorAll('input[name="side"], input[name="look"]'), function (input) {
     input.addEventListener("change", function () {
